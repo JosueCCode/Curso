@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ElectroGestor: gest?o t?cnica para servi?os el?tricos, pedidos, materiais, or?amento, financeiro e relat?rios." />
+  <title>ElectroGestor</title>
+  <link rel="stylesheet" href="src/styles/main.css" />
+</head>
+<body data-theme="light">
+<section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-logo">⚡</div>
+      <h1>ElectroGestor</h1>
+      <p>Gestão técnica para eletricistas prediais.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="setAuthMode('login')">Login</button>
+        <button class="auth-tab" id="tabCadastro" onclick="setAuthMode('cadastro')">Cadastro</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Perfil</label>
+          <select id="loginPerfil">
+            <option value="cliente">Cliente</option>
+            <option value="tecnico">Técnico</option>
+            <option value="gerente">Gerente</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Email</label><input id="loginEmail" type="email" value="gerente@electro.com" required /></div>
+        <div class="form-group"><label>Senha</label><input id="loginSenha" type="password" value="123456" required /></div>
+        <button class="btn btn-primary btn-full" type="submit">Entrar no sistema</button>
+      </form>
+
+      <form id="cadastroForm" class="hidden">
+        <div class="form-group"><label>Perfil</label><select id="cadastroPerfil"><option value="cliente">Cliente</option><option value="tecnico">Técnico</option><option value="gerente">Gerente</option></select></div>
+        <div class="form-group"><label>Email</label><input id="cadastroEmail" type="email" required /></div>
+        <div class="form-group"><label>Senha</label><input id="cadastroSenha" type="password" required /></div>
+        <div class="form-group"><label>Confirmar senha</label><input id="cadastroConfirmar" type="password" required /></div>
+        <button class="btn btn-primary btn-full" type="submit">Criar conta</button>
+      </form>
+
+      <div class="auth-demo"><strong>Acessos de teste:</strong><br>Gerente: gerente@electro.com / 123456<br>Técnico: tecnico@electro.com / 123456<br>Cliente: cliente@electro.com / 123456</div>
+    </div>
+  </section>
+
+  <div id="app" class="hidden">
+    <div class="mobile-topbar"><strong>⚡ ElectroGestor</strong><button class="btn btn-secondary" onclick="toggleSidebar()">☰ Menu</button></div>
+    <div class="app-shell">
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header"><div class="brand-icon">⚡</div><div><div class="brand-title">ElectroGestor</div><div class="brand-subtitle">ERP técnico elétrico</div></div></div>
+        <div class="sidebar-user"><strong id="userEmail">Usuário</strong><span id="userPerfil">Perfil</span></div>
+        <nav id="sidebarNav" class="sidebar-nav"></nav>
+        <div class="sidebar-footer"><button class="sidebar-item" onclick="logout()">⏻ Sair</button></div>
+      </aside>
+      <main id="mainWorkspace" class="main-workspace"></main>
+      <aside id="rightPanel" class="right-panel"></aside>
+    </div>
+
+    <div id="botRoot" class="bot-root"></div>
+  </div>
+  <script src="src/scripts/app.js"></script>
+</body>
+</html>

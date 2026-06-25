@@ -1,0 +1,6 @@
+.agents/
+.codex/
+.repo/
+node_modules/
+dist/
+*.log
